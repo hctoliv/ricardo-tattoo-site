@@ -1,0 +1,48 @@
+# Puxa as últimas postagens do @ricardo.tattoooficial para a seção "Reels" do site.
+# Roda sozinho 2x por dia (9h e 18h de Brasília) e pode ser disparado à mão em Actions.
+name: Atualizar posts do Instagram
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-instagram
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Playwright e Pillow
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          python3 -m pip install --quiet pillow
+
+      - name: Buscar postagens novas
+        run: node scripts/atualizar_instagram.js
+
+      - name: Publicar se mudou
+        run: |
+          if [ -n "$(git status --porcelain reels)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -A reels
+            git commit -m "Atualiza posts do Instagram"
+            git push
+          else
+            echo "Nada novo no Instagram."
+          fi
