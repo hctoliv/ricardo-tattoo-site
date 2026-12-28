@@ -61,7 +61,7 @@ const agora = () => new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_
       const r = await p.goto(src.replace(/\\\//g, '/'), { timeout: 45000 });
       const tmp = arq + '.src';
       fs.writeFileSync(tmp, await r.body());
-      execFileSync('python3', ['-I', '-c', `
+      execFileSync('python3', ['-c', `
 import sys
 from PIL import Image, ImageOps
 im = ImageOps.exif_transpose(Image.open(sys.argv[1])).convert('RGB')
