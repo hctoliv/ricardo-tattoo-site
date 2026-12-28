@@ -1,7 +1,27 @@
 {
  "perfil": "ricardo.tattoooficial",
- "atualizado": "2026-12-21 12:36",
+ "atualizado": "2026-12-28 16:43",
  "reels": [
+  {
+   "tipo": "reel",
+   "code": "DhY1BS_Sqq2",
+   "url": "https://www.instagram.com/reel/DhY1BS_Sqq2/",
+   "capa": "reels/DhY1BS_Sqq2.webp",
+   "legenda": "🔥 UMA VERDADEIRA OBRA DE ARTE NA PELE! 🔥 ❤️Inesquecível ❤️ Não é apenas uma tatuagem, é…",
+   "data": "2026-12-25",
+   "views": 0,
+   "likes": 7
+  },
+  {
+   "tipo": "reel",
+   "code": "DhV4ytZSSKh",
+   "url": "https://www.instagram.com/reel/DhV4ytZSSKh/",
+   "capa": "reels/DhV4ytZSSKh.webp",
+   "legenda": "Ricardo Venha tatuar na pele o que no coração já está escrito Leão de Judá ❤️",
+   "data": "2026-12-24",
+   "views": 0,
+   "likes": 8
+  },
   {
    "tipo": "reel",
    "code": "DgxmGm2Oq2-",
@@ -30,7 +50,7 @@
    "legenda": "Você queria a tatuagem ou só gostou do desconto? 👀 Aproveitar a Black Friday pra fazer u…",
    "data": "2026-11-26",
    "views": 0,
-   "likes": 157
+   "likes": 156
   },
   {
    "tipo": "carrossel",
@@ -101,26 +121,6 @@
    "data": "2026-09-12",
    "views": 0,
    "likes": 1
-  },
-  {
-   "tipo": "foto",
-   "code": "DdL_PGIRrbX",
-   "url": "https://www.instagram.com/p/DdL_PGIRrbX/",
-   "capa": "reels/DdL_PGIRrbX.webp",
-   "legenda": "🌹 Mais um trabalho entregue com excelência! Traços finos e um significado poderoso: “Não…",
-   "data": "2026-09-12",
-   "views": 0,
-   "likes": 4
-  },
-  {
-   "tipo": "reel",
-   "code": "Dce4gG9OlMJ",
-   "url": "https://www.instagram.com/reel/Dce4gG9OlMJ/",
-   "capa": "reels/Dce4gG9OlMJ.webp",
-   "legenda": "",
-   "data": "2026-08-26",
-   "views": 344,
-   "likes": 9
   }
  ]
 }
