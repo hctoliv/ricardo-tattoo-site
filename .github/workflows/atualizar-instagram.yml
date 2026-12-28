@@ -1,11 +1,9 @@
 # Puxa as últimas postagens do @ricardo.tattoooficial para a seção "Reels" do site.
-# Roda sozinho 2x por dia (9h e 18h de Brasília) e pode ser disparado à mão em Actions.
+# O agendamento roda na VPS a cada 30 minutos (scripts/vps/atualizar.sh).
+# Este fluxo ficou como reserva: só roda disparado à mão em Actions.
 name: Atualizar posts do Instagram
 
 on:
-  schedule:
-    - cron: "0 12 * * *"
-    - cron: "0 21 * * *"
   workflow_dispatch:
 
 permissions:
