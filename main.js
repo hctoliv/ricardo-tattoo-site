@@ -19,12 +19,12 @@
       if (done) return; done = true;
       intro.classList.add('out');
       startHero();
-      setTimeout(() => root.classList.remove('intro-on'), 1000);
+      setTimeout(() => root.classList.remove('intro-on'), 600);
       try { sessionStorage.setItem('rb-intro', '1'); } catch (e) {}
     };
     intro.addEventListener('click', end);
     addEventListener('keydown', end, { once: true });
-    setTimeout(end, 2700);
+    setTimeout(end, 1200);
   } else {
     requestAnimationFrame(startHero);
   }

@@ -32,9 +32,13 @@ const agora = () => new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_
   const b = await chromium.launch();
   const ctx = await b.newContext({ locale: 'pt-BR', viewport: { width: 540, height: 1400 } });
   const p = await ctx.newPage();
-  await p.goto(`https://www.instagram.com/${PERFIL}/embed/`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
-  const html = await p.content();
-  const m = html.match(/"contextJSON":"((?:[^"\\]|\\.)*)"/);
+  // o Instagram às vezes não devolve os dados: tenta até 3 vezes antes de desistir
+  let m = null;
+  for (let i = 0; i < 3 && !m; i++) {
+    if (i) await p.waitForTimeout(i * 20000);
+    await p.goto(`https://www.instagram.com/${PERFIL}/embed/`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
+    m = (await p.content()).match(/"contextJSON":"((?:[^"\\]|\\.)*)"/);
+  }
   if (!m) { console.error('ERRO: não encontrei os dados do perfil na página do Instagram.'); await b.close(); process.exit(2); }
   const ctxData = JSON.parse(JSON.parse('"' + m[1] + '"')).context;
   const midias = (ctxData.graphql_media || []).map((x) => x.shortcode_media);
